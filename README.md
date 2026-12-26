@@ -1,0 +1,102 @@
+# 2026 Schedule C CSV Categorizer (free starter)
+
+A small, free Python script that sorts a US bank, credit card, PayPal, Stripe, or Square **CSV export** into **2026 IRS Schedule C** categories, and flags anything it is not sure about as **Needs Review**.
+
+It runs on your own computer with the Python standard library only. Nothing is uploaded, and it never asks for a bank login.
+
+> Organizing aid only. This is not tax, legal, or accounting advice. Confirm categories with your tax preparer.
+
+## What changed on the 2026 Schedule C
+
+The 2026 Schedule C splits business interest into separate lines. If you are sorting a year of transactions, these are the spots where older spreadsheets and last year's habits tend to go wrong:
+
+| Item | 2026 Schedule C line | What to watch |
+| --- | --- | --- |
+| Mortgage interest paid to banks | Line 16a | Unchanged |
+| **Vehicle loan interest** (business-use portion) | **Line 16b** (new for 2026) | Only the business-use share. If the same interest is claimed on Schedule 1-A, it cannot also be claimed here. |
+| **Other business interest** (business credit card, business loan) | **Line 16c** | In 2025, "other" interest was line 16b. Do not reuse last year's mapping. |
+| Office expense, including postage | Line 18 | Postage and PO box costs belong with office expense. |
+| Meals | Line 24b | Generally 50% deductible. Record the full amount, then apply the 50% limit. |
+| Bank and account fees | Part V, other expenses | Monthly service fees and account charges are listed in Part V rather than forced into another line. |
+
+Two more habits that cause trouble at tax time:
+
+- **Marketplace payouts are net of fees.** An Etsy, Shopify, Stripe, or Square deposit in your bank is not gross sales. Use gross sales and fees from the platform statement.
+- **Transfers between your own accounts are not expenses**, and credit card payments are not expenses either (categorize the card purchases instead).
+
+## Quick start
+
+```bash
+python3 schedule_c_categorizer.py sample_bank_export.csv
+```
+
+Output:
+
+```text
+Rows processed: 16
+Money in:  2,460.22
+Money out: -1,237.96
+Needs Review: 3
+
+Totals by category (signed amounts):
+  Owner transfer / not deductible         -500.00
+  Needs Review                            -214.17
+  Office expense & postage                -194.00
+  Platform & payment fees                  -78.18
+  Vehicle loan interest                    -71.35
+  ...
+```
+
+It also writes `sample_bank_export-categorized.csv` with the category, the Schedule C line, and the rule that matched each row.
+
+Use your own export:
+
+```bash
+python3 schedule_c_categorizer.py my_bank_export.csv --out categorized.csv
+```
+
+The script looks for common column names: a date column (`Date`, `Posting Date`), a description column (`Description`, `Memo`, `Payee`), and either one signed `Amount` column or separate `Debit`/`Credit` (or `Money Out`/`Money In`) columns.
+
+## The 15 starter rules
+
+Rules are checked from top to bottom, and the first keyword found in the description wins. Specific phrases come before general ones.
+
+| # | Keyword | Category | 2026 line |
+| --- | --- | --- | --- |
+| 1 | STRIPE FEE | Platform & payment fees | Part V |
+| 2 | PAYPAL FEE | Platform & payment fees | Part V |
+| 3 | ETSY FEE | Platform & payment fees | Part V |
+| 4 | REFUND | Returns & refunds | Line 2 |
+| 5 | STRIPE | Income / payouts (money in only) | Line 1 |
+| 6 | PAYPAL | Income / payouts (money in only) | Line 1 |
+| 7 | VEHICLE LOAN INTEREST | Vehicle loan interest | Line 16b |
+| 8 | CREDIT CARD INTEREST | Other business interest | Line 16c |
+| 9 | USPS | Office expense & postage | Line 18 |
+| 10 | POSTAGE | Office expense & postage | Line 18 |
+| 11 | ADOBE | Software & subscriptions | Confirm with preparer |
+| 12 | SHELL | Car & truck expenses | Line 9 |
+| 13 | BANK FEE | Bank & account fees | Part V |
+| 14 | MONTHLY SERVICE FEE | Bank & account fees | Part V |
+| 15 | TRANSFER | Owner transfer / not deductible | Not an expense |
+
+Add your own rules by copying `rules.csv`, editing it, and passing `--rules my_rules.csv`. The columns are `keyword,category,schedule_c_line`.
+
+Money going **out** to PayPal or Stripe is not treated as income. It is marked Needs Review so you can decide what it was.
+
+## Files
+
+- `schedule_c_categorizer.py` — the script
+- `sample_bank_export.csv` — a fictional sample export with 16 rows
+- `rules.csv` — the same 15 rules, editable
+
+## If you would rather use a spreadsheet
+
+Made by The Five Buck Shop:
+
+- **Free** 2-page printable 2026 Schedule C catch-up checklist: https://betteryourlife.gumroad.com/l/free-2026-schedule-c-checklist
+- **$15** 2026 Schedule C Tax Catch-Up Workbook for Excel, LibreOffice Calc, and Google Sheets. It handles up to 2,500 rows with 67 editable keyword rules, a Schedule C summary, and a monthly breakdown, with no macros: https://betteryourlife.gumroad.com/l/2026-schedule-c-tax-catchup
+- Live sample of the workbook: https://five-buck-shop.apps.grok.bot
+
+## License
+
+MIT. See [LICENSE](LICENSE).
