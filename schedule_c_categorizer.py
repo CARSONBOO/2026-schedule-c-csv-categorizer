@@ -90,6 +90,30 @@ def load_rules(path):
     return rules
 
 
+
+def read_row_amount(row, amt_col, in_col, out_col):
+    """Return (amount, ok). Blank or unreadable amounts are not treated as 0.00."""
+    if amt_col:
+        raw = (row.get(amt_col) or "").strip()
+        parsed = parse_amount(raw)
+        if parsed is not None:
+            return parsed, True
+        if raw:
+            return None, False
+        # Signed amount cell is blank: use separate Money In / Money Out only if those are readable.
+    if in_col or out_col:
+        raw_in = (row.get(in_col) or "").strip() if in_col else ""
+        raw_out = (row.get(out_col) or "").strip() if out_col else ""
+        pin = parse_amount(raw_in) if raw_in else None
+        pout = parse_amount(raw_out) if raw_out else None
+        if (raw_in and pin is None) or (raw_out and pout is None):
+            return None, False
+        if pin is None and pout is None:
+            return None, False
+        return (pin or 0.0) - abs(pout or 0.0), True
+    return None, False
+
+
 INCOME_CATEGORY = "Income / payouts"
 
 
@@ -136,10 +160,12 @@ def main(argv=None):
         w.writerow(["date", "description", "amount", "category", "schedule_c_line", "matched_rule"])
         for r in rows:
             desc = r.get(desc_col, "")
-            if amt_col and parse_amount(r.get(amt_col)) is not None:
-                amt = parse_amount(r.get(amt_col))
-            else:
-                amt = (parse_amount(r.get(in_col)) or 0.0) - abs(parse_amount(r.get(out_col)) or 0.0) if (in_col or out_col) else 0.0
+            amt, amount_ok = read_row_amount(r, amt_col, in_col, out_col)
+            if not amount_ok:
+                cat, line, kw = "Needs Review", "Amount is blank or unreadable", ""
+                review += 1
+                w.writerow([r.get(date_col, "") if date_col else "", desc, "", cat, line, kw])
+                continue
             cat, line, kw = categorize(desc, rules, amt)
             if cat == "Needs Review":
                 review += 1

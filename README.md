@@ -2,6 +2,10 @@
 
 A small, free Python script that sorts a US bank, credit card, PayPal, Stripe, or Square **CSV export** into **2026 IRS Schedule C** categories, and flags anything it is not sure about as **Needs Review**.
 
+
+**Spreadsheet version:** the [$15 2026 Schedule C Tax Catch-Up Workbook](https://betteryourlife.gumroad.com/l/2026-schedule-c-tax-catchup) for Excel, LibreOffice Calc, and Google Sheets handles up to 2,500 rows with 67 editable keyword rules, a Schedule C summary, and a monthly breakdown, with no macros. Try the [live demo](https://five-buck-shop.apps.grok.bot/) before you buy.
+
+
 It runs on your own computer with the Python standard library only. Nothing is uploaded, and it never asks for a bank login.
 
 > Organizing aid only. This is not tax, legal, or accounting advice. Confirm categories with your tax preparer.

@@ -1,15 +1,15 @@
 date,description,amount,category,schedule_c_line,matched_rule
-2026-01-05,STRIPE TRANSFER PAYOUT,1840.22,Income / payouts,Line 1 gross receipts,STRIPE
+2026-01-05,STRIPE TRANSFER PAYOUT,1840.22,Income / payouts,"Line 1 gross receipts (use gross sales, not net payout)",STRIPE
 2026-01-06,STRIPE FEE,-53.40,Platform & payment fees,Line 10 commissions and fees,STRIPE FEE
-2026-01-09,ADOBE *CREATIVE CLOUD,-59.99,Software & subscriptions,Line 27b / Part V,ADOBE
+2026-01-09,ADOBE *CREATIVE CLOUD,-59.99,Software & subscriptions,Line 27b / Part V (confirm with preparer),ADOBE
 2026-01-12,USPS PO BOX RENEWAL,-194.00,Office expense & postage,Line 18,USPS
 2026-01-15,SHELL OIL 57442,-48.17,Car & truck expenses,Line 9,SHELL
 2026-01-20,MONTHLY SERVICE FEE,-15.00,Bank & account fees,Part V other expenses (bank service charges; not commissions),MONTHLY SERVICE FEE
-2026-01-22,PAYPAL *CLIENT DESIGN,620.00,Income / payouts,Line 1 gross receipts,PAYPAL
+2026-01-22,PAYPAL *CLIENT DESIGN,620.00,Income / payouts,"Line 1 gross receipts (use gross sales, not net payout)",PAYPAL
 2026-01-23,PAYPAL FEE,-18.28,Platform & payment fees,Line 10 commissions and fees,PAYPAL FEE
 2026-01-24,PAYPAL *OFFICE SUPPLY VENDOR,-44.10,Needs Review,Money out to a payment platform: confirm before categorizing,PAYPAL
 2026-01-28,ONLINE TRANSFER TO SAVINGS,-500.00,Owner transfer / not deductible,Not a Schedule C expense,TRANSFER
-2026-02-02,VEHICLE LOAN INTEREST,-71.35,Vehicle loan interest,Line 16b,VEHICLE LOAN INTEREST
+2026-02-02,VEHICLE LOAN INTEREST,-71.35,Vehicle loan interest,Line 16b (business-use portion only),VEHICLE LOAN INTEREST
 2026-02-04,CREDIT CARD INTEREST CHARGE,-22.10,Other business interest,Line 16c,CREDIT CARD INTEREST
 2026-02-06,ETSY FEE,-6.50,Platform & payment fees,Line 10 commissions and fees,ETSY FEE
 2026-02-08,REFUND TO CUSTOMER,-35.00,Returns & refunds,Line 2,REFUND
