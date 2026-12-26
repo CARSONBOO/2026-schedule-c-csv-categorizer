@@ -23,9 +23,9 @@ from collections import OrderedDict
 # (keyword, category, Schedule C line hint). Checked top to bottom; first match wins,
 # so specific phrases (e.g. "STRIPE FEE") must stay above general ones (e.g. "STRIPE").
 DEFAULT_RULES = [
-    ("STRIPE FEE", "Platform & payment fees", "Part V other expenses"),
-    ("PAYPAL FEE", "Platform & payment fees", "Part V other expenses"),
-    ("ETSY FEE", "Platform & payment fees", "Part V other expenses"),
+    ("STRIPE FEE", "Platform & payment fees", "Line 10 commissions and fees"),
+    ("PAYPAL FEE", "Platform & payment fees", "Line 10 commissions and fees"),
+    ("ETSY FEE", "Platform & payment fees", "Line 10 commissions and fees"),
     ("REFUND", "Returns & refunds", "Line 2"),
     ("STRIPE", "Income / payouts", "Line 1 gross receipts (use gross sales, not net payout)"),
     ("PAYPAL", "Income / payouts", "Line 1 gross receipts (use gross sales, not net payout)"),
@@ -33,10 +33,10 @@ DEFAULT_RULES = [
     ("CREDIT CARD INTEREST", "Other business interest", "Line 16c"),
     ("USPS", "Office expense & postage", "Line 18"),
     ("POSTAGE", "Office expense & postage", "Line 18"),
-    ("ADOBE", "Software & subscriptions", "Line 27a / Part V (confirm with preparer)"),
+    ("ADOBE", "Software & subscriptions", "Line 27b / Part V (confirm with preparer)"),
     ("SHELL", "Car & truck expenses", "Line 9"),
-    ("BANK FEE", "Bank & account fees", "Part V other expenses"),
-    ("MONTHLY SERVICE FEE", "Bank & account fees", "Part V other expenses"),
+    ("BANK FEE", "Bank & account fees", "Part V other expenses (bank service charges; not commissions)"),
+    ("MONTHLY SERVICE FEE", "Bank & account fees", "Part V other expenses (bank service charges; not commissions)"),
     ("TRANSFER", "Owner transfer / not deductible", "Not a Schedule C expense"),
 ]
 

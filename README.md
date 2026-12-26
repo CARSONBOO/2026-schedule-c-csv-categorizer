@@ -17,7 +17,9 @@ The 2026 Schedule C splits business interest into separate lines. If you are sor
 | **Other business interest** (business credit card, business loan) | **Line 16c** | In 2025, "other" interest was line 16b. Do not reuse last year's mapping. |
 | Office expense, including postage | Line 18 | Postage and PO box costs belong with office expense. |
 | Meals | Line 24b | Generally 50% deductible. Record the full amount, then apply the 50% limit. |
-| Bank and account fees | Part V, other expenses | Monthly service fees and account charges are listed in Part V rather than forced into another line. |
+| Platform and payment fees (Stripe, PayPal, Etsy, Shopify, Square) | Line 10, commissions and fees | Merchant and platform fees are commissions and fees, not Part V other expenses. |
+| Bank and account fees | Part V, other expenses (reported on Line 27b) | Monthly service fees and bank service charges are other expenses. They are not commissions, and they are not interest. |
+| Software and subscriptions | Part V, other expenses (reported on Line 27b) | On the 2026 form, Line 27a is the energy efficient commercial buildings deduction. Part V other expenses total to Line 27b. |
 
 Two more habits that cause trouble at tax time:
 
@@ -63,9 +65,9 @@ Rules are checked from top to bottom, and the first keyword found in the descrip
 
 | # | Keyword | Category | 2026 line |
 | --- | --- | --- | --- |
-| 1 | STRIPE FEE | Platform & payment fees | Part V |
-| 2 | PAYPAL FEE | Platform & payment fees | Part V |
-| 3 | ETSY FEE | Platform & payment fees | Part V |
+| 1 | STRIPE FEE | Platform & payment fees | Line 10 |
+| 2 | PAYPAL FEE | Platform & payment fees | Line 10 |
+| 3 | ETSY FEE | Platform & payment fees | Line 10 |
 | 4 | REFUND | Returns & refunds | Line 2 |
 | 5 | STRIPE | Income / payouts (money in only) | Line 1 |
 | 6 | PAYPAL | Income / payouts (money in only) | Line 1 |
@@ -73,10 +75,10 @@ Rules are checked from top to bottom, and the first keyword found in the descrip
 | 8 | CREDIT CARD INTEREST | Other business interest | Line 16c |
 | 9 | USPS | Office expense & postage | Line 18 |
 | 10 | POSTAGE | Office expense & postage | Line 18 |
-| 11 | ADOBE | Software & subscriptions | Confirm with preparer |
+| 11 | ADOBE | Software & subscriptions | Line 27b / Part V (confirm with preparer) |
 | 12 | SHELL | Car & truck expenses | Line 9 |
-| 13 | BANK FEE | Bank & account fees | Part V |
-| 14 | MONTHLY SERVICE FEE | Bank & account fees | Part V |
+| 13 | BANK FEE | Bank & account fees | Part V / Line 27b (bank service charges) |
+| 14 | MONTHLY SERVICE FEE | Bank & account fees | Part V / Line 27b (bank service charges) |
 | 15 | TRANSFER | Owner transfer / not deductible | Not an expense |
 
 Add your own rules by copying `rules.csv`, editing it, and passing `--rules my_rules.csv`. The columns are `keyword,category,schedule_c_line`.
