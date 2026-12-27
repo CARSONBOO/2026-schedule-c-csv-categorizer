@@ -18,10 +18,11 @@ It runs on your own computer with the Python standard library only. Nothing is u
 
 ## Free browser-only interactive calculators
 
-Both calculators run in your browser. Nothing is uploaded.
+All three calculators run in your browser. Nothing is uploaded.
 
 - [Free 2026 Form 1099-K Etsy/eBay Gross-to-Net Schedule C Calculator (IRS Line 27b)](https://five-buck-shop.pages.dev/2026-1099-k-etsy-ebay-tax-calculator/)
 - [Free 2026 Q4 Quarterly Estimated Tax & Safe Harbor Calculator (Jan 15, 2027 deadline)](https://five-buck-shop.pages.dev/2026-q4-estimated-tax-calculator/)
+- [Free 2026 Split-Rate IRS Mileage Calculator](https://five-buck-shop.pages.dev/2026-irs-mileage-calculator/)
 
 ## What changed on the 2026 Schedule C
 
@@ -121,9 +122,7 @@ Made by The Five Buck Shop:
 - **Free** 2-page printable 2026 Schedule C catch-up checklist (direct PDF download, no signup): https://five-buck-shop.pages.dev/2026-schedule-c-catchup-checklist.pdf
 - **$15** 2026 Schedule C Tax Catch-Up Workbook for Excel, LibreOffice Calc, and Google Sheets. It handles up to 2,500 rows with 67 editable keyword rules, a Schedule C summary, and a monthly breakdown, with no macros: https://betteryourlife.gumroad.com/l/2026-schedule-c-tax-catchup
   - It includes the **2027 Solo Shop Bookkeeping Workbook** and comes with a **30-day refund guarantee**.
-- Live sample of the workbook: https://five-buck-shop.pages.dev
 - **Free** 2026 Schedule C Line 16b & 16c Vehicle Loan Interest Calculator: https://five-buck-shop.pages.dev/2026-schedule-c-line-16b-16c/
-- **Free** 2026 Q4 Estimated Tax & Self-Employment Tax Calculator (due Jan 15, 2027): https://five-buck-shop.pages.dev/2026-q4-estimated-tax-calculator/
 - **Free** 2026 Standard Mileage vs. Actual Car Expense Calculator ($0.725/mi H1 & $0.76/mi H2 IRS rates + Line 16b): https://five-buck-shop.pages.dev/2026-mileage-vs-actual-expense-calculator/
 
 ## License
