@@ -16,6 +16,13 @@ It runs on your own computer with the Python standard library only. Nothing is u
 - [Free 2026 Split-Rate IRS Mileage Log (`.ods` for LibreOffice)](https://github.com/CARSONBOO/2026-schedule-c-csv-categorizer/releases/download/v2026.1/2026-split-rate-irs-mileage-log.ods)
 - [Release notes](https://github.com/CARSONBOO/2026-schedule-c-csv-categorizer/releases/tag/v2026.1)
 
+## Free browser-only interactive calculators
+
+Both calculators run in your browser. Nothing is uploaded.
+
+- [Free 2026 Form 1099-K Etsy/eBay Gross-to-Net Schedule C Calculator (IRS Line 27b)](https://five-buck-shop.pages.dev/2026-1099-k-etsy-ebay-tax-calculator/)
+- [Free 2026 Q4 Quarterly Estimated Tax & Safe Harbor Calculator (Jan 15, 2027 deadline)](https://five-buck-shop.pages.dev/2026-q4-estimated-tax-calculator/)
+
 ## What changed on the 2026 Schedule C
 
 The 2026 Schedule C splits business interest into separate lines. If you are sorting a year of transactions, these are the spots where older spreadsheets and last year's habits tend to go wrong:
