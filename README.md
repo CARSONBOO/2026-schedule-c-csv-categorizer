@@ -1,6 +1,6 @@
 # 2026 Schedule C CSV Categorizer (free starter)
 
-A small, free Python script that sorts a US bank, credit card, PayPal, Stripe, or Square **CSV export** into **2026 IRS Schedule C** categories, and flags anything it is not sure about as **Needs Review**.
+A small, free Python script that sorts a US bank, credit card, PayPal, or Stripe **CSV export** into **2026 IRS Schedule C** categories, and flags anything it is not sure about as **Needs Review**.
 
 
 **Spreadsheet version:** the [$15 2026 Schedule C Tax Catch-Up Workbook](https://betteryourlife.gumroad.com/l/2026-schedule-c-tax-catchup) for Excel, LibreOffice Calc, and Google Sheets handles up to 2,500 rows with 67 editable keyword rules, a Schedule C summary, and a monthly breakdown, with no macros. Try the [live demo](https://five-buck-shop.apps.grok.bot/) before you buy.
@@ -61,11 +61,17 @@ Use your own export:
 python3 schedule_c_categorizer.py my_bank_export.csv --out categorized.csv
 ```
 
-The script looks for common column names: a date column (`Date`, `Posting Date`), a description column (`Description`, `Memo`, `Payee`), and either one signed `Amount` column or separate `Debit`/`Credit` (or `Money Out`/`Money In`) columns.
+The script looks for common column names: a date column (`Date`, `Posting Date`), a description column (`Description`, `Memo`, `Payee`), and either one signed `Amount` column or separate `Debit`/`Credit` (or `Money Out`/`Money In`) columns. Summary lines above the header row are skipped. For PayPal and Stripe exports with `Fee` and `Net` columns, each fee is written as its own Line 10 row.
+
+If your card lists charges as positive numbers, add `--flip-sign`:
+
+```bash
+python3 schedule_c_categorizer.py my_card.csv --flip-sign
+```
 
 ## The 15 starter rules
 
-Rules are checked from top to bottom, and the first keyword found in the description wins. Specific phrases come before general ones.
+Rules are checked from top to bottom, and the first keyword found in the description wins. Keywords match whole words, so `SHELL` does not match `SHELLY'S BAKERY`. Specific phrases come before general ones.
 
 | # | Keyword | Category | 2026 line |
 | --- | --- | --- | --- |
@@ -87,7 +93,7 @@ Rules are checked from top to bottom, and the first keyword found in the descrip
 
 Add your own rules by copying `rules.csv`, editing it, and passing `--rules my_rules.csv`. The columns are `keyword,category,schedule_c_line`.
 
-Money going **out** to PayPal or Stripe is not treated as income. It is marked Needs Review so you can decide what it was.
+Money going **out** to PayPal or Stripe is not treated as income. It is marked Needs Review so you can decide what it was. Money coming **in** on a refund or expense rule is also marked Needs Review.
 
 ## Files
 

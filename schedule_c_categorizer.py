@@ -8,6 +8,7 @@ Usage:
     python3 schedule_c_categorizer.py sample_bank_export.csv
     python3 schedule_c_categorizer.py my_export.csv --out categorized.csv
     python3 schedule_c_categorizer.py my_export.csv --rules my_rules.csv
+    python3 schedule_c_categorizer.py my_card.csv --flip-sign   # card lists charges as positive
 
 This is a 15-rule starter. It organizes records for review; it is not tax,
 legal, or accounting advice.
@@ -40,9 +41,10 @@ DEFAULT_RULES = [
     ("TRANSFER", "Owner transfer / not deductible", "Not a Schedule C expense"),
 ]
 
-DATE_COLS = ["date", "transaction date", "posted date", "posting date", "trans date"]
+DATE_COLS = ["date", "transaction date", "posted date", "posting date", "trans date", "created"]
 DESC_COLS = ["description", "merchant", "name", "memo", "payee", "details", "transaction"]
 AMOUNT_COLS = ["amount", "transaction amount"]
+HEADER_SCAN_ROWS = 25  # some banks put a balance summary above the real header
 IN_COLS = ["money in", "credit", "deposit", "deposits", "amount in"]
 OUT_COLS = ["money out", "debit", "withdrawal", "withdrawals", "amount out"]
 
@@ -61,6 +63,34 @@ def find_col(headers, candidates):
             if c in low:
                 return orig
     return None
+
+
+def exact_col(headers, name):
+    return next((h for h in headers if norm(h) == name), None)
+
+
+def amount_columns(headers):
+    """Return (amount, money in, money out). PayPal exports call the amount "Gross"."""
+    amt = find_col(headers, AMOUNT_COLS)
+    if not amt and exact_col(headers, "fee") and exact_col(headers, "net"):
+        amt = exact_col(headers, "gross")
+    return amt, find_col(headers, IN_COLS), find_col(headers, OUT_COLS)
+
+
+def read_table(path):
+    """Read the CSV, skipping any summary lines a bank puts above the header row."""
+    with open(path, newline="", encoding="utf-8-sig") as f:
+        lines = [r for r in csv.reader(f) if any(c.strip() for c in r)]
+    if not lines:
+        return [], []
+    start = 0
+    for i, cells in enumerate(lines[:HEADER_SCAN_ROWS]):
+        if find_col(cells, DESC_COLS) and any(amount_columns(cells)):
+            start = i
+            break
+    headers = lines[start]
+    rows = [dict(zip(headers, r + [""] * (len(headers) - len(r)))) for r in lines[start + 1:]]
+    return headers, rows
 
 
 def parse_amount(text: str):
@@ -115,38 +145,49 @@ def read_row_amount(row, amt_col, in_col, out_col):
 
 
 INCOME_CATEGORY = "Income / payouts"
+REFUND_CATEGORY = "Returns & refunds"
+TRANSFER_CATEGORY = "Owner transfer / not deductible"
+
+
+def keyword_in(keyword: str, text: str) -> bool:
+    """Whole-word match (plural allowed), so SHELL does not match SHELLY'S BAKERY."""
+    k = norm(keyword)
+    return bool(k) and re.search(r"(?<![a-z0-9])" + re.escape(k) + r"s?(?![a-z0-9])", text) is not None
 
 
 def categorize(desc: str, rules, amount: float = 0.0):
-    """First matching keyword wins. An income rule only matches money coming IN;
-    money going OUT to PayPal/Stripe/etc. is a payment, so it is left for review."""
+    """First matching keyword wins. Rows whose direction does not fit the rule are left
+    for review: money OUT on an income rule, or money IN on a refund or expense rule."""
     d = norm(desc)
     for kw, cat, line in rules:
-        if norm(kw) and norm(kw) in d:
+        if keyword_in(kw, d):
             if cat == INCOME_CATEGORY and amount < 0:
                 return "Needs Review", "Money out to a payment platform: confirm before categorizing", kw
+            if cat == REFUND_CATEGORY and amount > 0:
+                return "Needs Review", "Refund received: usually reduces the original expense, not Line 2", kw
+            if cat not in (INCOME_CATEGORY, REFUND_CATEGORY, TRANSFER_CATEGORY) and amount > 0:
+                return "Needs Review", "Money in on an expense rule: a refund, or charges listed as positive (try --flip-sign)", kw
             return cat, line, kw
     return "Needs Review", "", ""
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Sort a bank/card CSV into 2026 Schedule C categories (free 15-rule starter).")
-    ap.add_argument("csv_file", help="Bank, card, PayPal, Stripe, or Square CSV export")
+    ap.add_argument("csv_file", help="Bank, card, PayPal, or Stripe CSV export")
     ap.add_argument("--out", help="Output CSV path (default: <input>-categorized.csv)")
     ap.add_argument("--rules", help="Optional rules CSV with columns keyword,category,schedule_c_line")
+    ap.add_argument("--flip-sign", action="store_true", help="Reverse amounts, for card exports that list charges as positive")
     args = ap.parse_args(argv)
 
     rules = load_rules(args.rules)
-    with open(args.csv_file, newline="", encoding="utf-8-sig") as f:
-        reader = csv.DictReader(f)
-        headers = reader.fieldnames or []
-        rows = list(reader)
+    headers, rows = read_table(args.csv_file)
 
     date_col = find_col(headers, DATE_COLS)
     desc_col = find_col(headers, DESC_COLS)
-    amt_col = find_col(headers, AMOUNT_COLS)
-    in_col = find_col(headers, IN_COLS)
-    out_col = find_col(headers, OUT_COLS)
+    amt_col, in_col, out_col = amount_columns(headers)
+    # PayPal and Stripe list the fee beside each payment; it becomes its own Line 10 row.
+    type_col = exact_col(headers, "type")
+    net_col = exact_col(headers, "net") if exact_col(headers, "fee") else None
     if not desc_col or not (amt_col or in_col or out_col):
         sys.exit(f"Could not find description and amount columns. Headers seen: {headers}")
 
@@ -160,7 +201,11 @@ def main(argv=None):
         w.writerow(["date", "description", "amount", "category", "schedule_c_line", "matched_rule"])
         for r in rows:
             desc = r.get(desc_col, "")
+            if net_col and type_col:
+                desc = " - ".join(p for p in (desc.strip(), r.get(type_col, "").strip()) if p)
             amt, amount_ok = read_row_amount(r, amt_col, in_col, out_col)
+            if amount_ok and args.flip_sign:
+                amt = -amt
             if not amount_ok:
                 cat, line, kw = "Needs Review", "Amount is blank or unreadable", ""
                 review += 1
@@ -175,6 +220,18 @@ def main(argv=None):
             else:
                 money_out += amt
             w.writerow([r.get(date_col, "") if date_col else "", desc, f"{amt:.2f}", cat, line, kw])
+
+            net = parse_amount(r.get(net_col, "")) if net_col and not args.flip_sign else None
+            fee = round(net - amt, 2) if net is not None else 0.0
+            if fee:
+                cat = "Platform & payment fees"
+                totals[cat] = totals.get(cat, 0.0) + fee
+                if fee > 0:
+                    money_in += fee
+                else:
+                    money_out += fee
+                w.writerow([r.get(date_col, "") if date_col else "", f"Fee: {desc}", f"{fee:.2f}", cat,
+                            "Line 10 commissions and fees", "fee column"])
 
     print(f"Rows processed: {len(rows)}")
     print(f"Money in:  {money_in:,.2f}")
