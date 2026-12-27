@@ -110,6 +110,7 @@ Made by The Five Buck Shop:
 - Live sample of the workbook: https://five-buck-shop.pages.dev
 - **Free** 2026 Schedule C Line 16b & 16c Vehicle Loan Interest Calculator: https://five-buck-shop.pages.dev/2026-schedule-c-line-16b-16c/
 - **Free** 2026 Q4 Estimated Tax & Self-Employment Tax Calculator (due Jan 15, 2027): https://five-buck-shop.pages.dev/2026-q4-estimated-tax-calculator/
+- **Free** 2026 Standard Mileage vs. Actual Car Expense Calculator ($0.725/mi H1 & $0.76/mi H2 IRS rates + Line 16b): https://five-buck-shop.pages.dev/2026-mileage-vs-actual-expense-calculator/
 
 ## License
 
