@@ -10,6 +10,8 @@ It runs on your own computer with the Python standard library only. Nothing is u
 
 > Organizing aid only. This is not tax, legal, or accounting advice. Confirm categories with your tax preparer.
 
+**[Browse all 12 free 2026 calculators, downloads & offline demos in one place](https://five-buck-shop.pages.dev/free-2026-tax-calculators/)**
+
 ## Direct Downloads (`v2026.1` Release)
 
 - [Free 2026 Split-Rate IRS Mileage Log (`.xlsx`)](https://github.com/CARSONBOO/2026-schedule-c-csv-categorizer/releases/download/v2026.1/2026-split-rate-irs-mileage-log.xlsx)
