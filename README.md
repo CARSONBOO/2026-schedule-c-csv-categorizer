@@ -23,6 +23,7 @@ All three calculators run in your browser. Nothing is uploaded.
 - [Free 2026 Form 1099-K Etsy/eBay Gross-to-Net Schedule C Calculator (IRS Line 27b)](https://five-buck-shop.pages.dev/2026-1099-k-etsy-ebay-tax-calculator/)
 - [Free 2026 Q4 Quarterly Estimated Tax & Safe Harbor Calculator (Jan 15, 2027 deadline)](https://five-buck-shop.pages.dev/2026-q4-estimated-tax-calculator/)
 - [Free 2026 Split-Rate IRS Mileage Calculator](https://five-buck-shop.pages.dev/2026-irs-mileage-calculator/)
+- [Free 2026 Self-Employment Tax Calculator](https://five-buck-shop.pages.dev/2026-self-employment-tax-calculator/)
 
 ## What changed on the 2026 Schedule C
 
