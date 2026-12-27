@@ -102,6 +102,7 @@ Made by The Five Buck Shop:
 - **Free** 2-page printable 2026 Schedule C catch-up checklist: https://betteryourlife.gumroad.com/l/free-2026-schedule-c-checklist
 - **$15** 2026 Schedule C Tax Catch-Up Workbook for Excel, LibreOffice Calc, and Google Sheets. It handles up to 2,500 rows with 67 editable keyword rules, a Schedule C summary, and a monthly breakdown, with no macros: https://betteryourlife.gumroad.com/l/2026-schedule-c-tax-catchup
 - Live sample of the workbook: https://five-buck-shop.apps.grok.bot
+- **Free** 2026 Schedule C Line 16b & 16c Vehicle Loan Interest Calculator: https://five-buck-shop.apps.grok.bot/2026-schedule-c-line-16b-16c/
 
 ## License
 
