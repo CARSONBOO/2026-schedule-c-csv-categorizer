@@ -18,12 +18,16 @@ It runs on your own computer with the Python standard library only. Nothing is u
 
 ## Free browser-only interactive calculators
 
-All three calculators run in your browser. Nothing is uploaded.
+All of these calculators run in your browser. Nothing is uploaded.
 
 - [Free 2026 Form 1099-K Etsy/eBay Gross-to-Net Schedule C Calculator (IRS Line 27b)](https://five-buck-shop.pages.dev/2026-1099-k-etsy-ebay-tax-calculator/)
 - [Free 2026 Q4 Quarterly Estimated Tax & Safe Harbor Calculator (Jan 15, 2027 deadline)](https://five-buck-shop.pages.dev/2026-q4-estimated-tax-calculator/)
 - [Free 2026 Split-Rate IRS Mileage Calculator](https://five-buck-shop.pages.dev/2026-irs-mileage-calculator/)
 - [Free 2026 Self-Employment Tax Calculator](https://five-buck-shop.pages.dev/2026-self-employment-tax-calculator/)
+- [Free 2026 1099-NEC Contractor Tax & Set-Aside Calculator](https://five-buck-shop.pages.dev/2026-1099-nec-contractor-tax-calculator/)
+- [Free 2027 Freelance Hourly Rate & Project Quote Calculator](https://five-buck-shop.pages.dev/freelance-hourly-rate-calculator/)
+
+Offline single-file copies of these calculators: [CARSONBOO/2026-freelancer-tax-calculators](https://github.com/CARSONBOO/2026-freelancer-tax-calculators)
 
 ## What changed on the 2026 Schedule C
 
