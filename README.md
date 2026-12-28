@@ -3,7 +3,9 @@
 A small, free Python script that sorts a US bank, credit card, PayPal, or Stripe **CSV export** into **2026 IRS Schedule C** categories, and flags anything it is not sure about as **Needs Review**.
 
 
-**Spreadsheet version:** the [$15 2026 Schedule C Tax Catch-Up Workbook](https://betteryourlife.gumroad.com/l/2026-schedule-c-tax-catchup) for Excel, LibreOffice Calc, and Google Sheets handles up to 2,500 rows with 67 editable keyword rules, a Schedule C summary, and a monthly breakdown, with no macros. It includes the **2027 Solo Shop Bookkeeping Workbook** and comes with a **30-day refund guarantee**. Try the [live demo](https://five-buck-shop.pages.dev/) before you buy.
+**Spreadsheet version:** the [$15 2026 Schedule C Tax Catch-Up Workbook](https://betteryourlife.gumroad.com/l/2026-schedule-c-tax-catchup) for Excel, LibreOffice Calc, and Google Sheets handles up to 2,500 rows with 73 editable keyword rules, a Schedule C summary, and a monthly breakdown, with no macros. It includes the **2027 Solo Shop Bookkeeping Workbook** and comes with a **30-day refund guarantee**. [Try two sample rows in your browser](https://five-buck-shop.pages.dev/?utm_source=github&utm_medium=organic&utm_campaign=proof01&utm_content=guide#sheet-t). No bank file required.
+
+**Which version should I use?** The free script uses 15 starter rules. Run it on the included fictional CSV to see the exceptions. Choose the spreadsheet if you want to edit rules without Python and print a monthly summary. [Preview the free checklist](https://five-buck-shop.pages.dev/checklist-ready/).
 
 
 It runs on your own computer with the Python standard library only. Nothing is uploaded, and it never asks for a bank login.
@@ -82,7 +84,9 @@ Use your own export:
 python3 schedule_c_categorizer.py my_bank_export.csv --out categorized.csv
 ```
 
-The script looks for common column names: a date column (`Date`, `Posting Date`), a description column (`Description`, `Memo`, `Payee`), and either one signed `Amount` column or separate `Debit`/`Credit` (or `Money Out`/`Money In`) columns. Summary lines above the header row are skipped. For PayPal and Stripe exports with `Fee` and `Net` columns, each fee is written as its own Line 10 row.
+The script looks for common column names: a date column (`Date`, `Posting Date`), a description column (`Description`, `Memo`, `Payee`), and either one signed `Amount` column or separate `Debit`/`Credit` (or `Money Out`/`Money In`) columns. Summary lines above the header row are skipped. For exports with a gross amount, `Fee` and `Net`, the script checks that the difference matches the fee amount. It stops before writing if amounts conflict, a fee increases the payout, or another row without an embedded fee mentions a fee or commission. Reconcile credits and possible overlaps separately. Compare the rows with the source statement before retrying. Two equal fees can both be valid. Never remove one based on the amount alone.
+
+Use a single currency and decimal points. For embedded fees, use the headers `Gross`, `Fee` and `Net`. For a bank export, use one signed amount or a debit and credit pair. Use nonnegative amounts in split columns. Check the source when a split amount is negative or both sides are nonzero. Those rows stay out of totals until corrected. The script leaves unreadable amounts and fractions of a cent blank for review. Totals exclude those rows. Use the listed headers or rename columns on a copy. Confirm ambiguous transfers and merchant names against the original records. Run `python3 -m unittest -v` to check the sample and error cases.
 
 If your card lists charges as positive numbers, add `--flip-sign`:
 
@@ -107,10 +111,10 @@ Rules are checked from top to bottom, and the first keyword found in the descrip
 | 9 | USPS | Office expense & postage | Line 18 |
 | 10 | POSTAGE | Office expense & postage | Line 18 |
 | 11 | ADOBE | Software & subscriptions | Line 27b / Part V (confirm with preparer) |
-| 12 | SHELL | Car & truck expenses | Line 9 |
+| 12 | SHELL (oil, fuel, gas or gasoline) | Car & truck expenses | Line 9 |
 | 13 | BANK FEE | Bank & account fees | Part V / Line 27b (bank service charges) |
 | 14 | MONTHLY SERVICE FEE | Bank & account fees | Part V / Line 27b (bank service charges) |
-| 15 | TRANSFER | Owner transfer / not deductible | Not an expense |
+| 15 | TRANSFER (clear account movements only) | Owner transfer / not deductible | Not an expense |
 
 Add your own rules by copying `rules.csv`, editing it, and passing `--rules my_rules.csv`. The columns are `keyword,category,schedule_c_line`.
 
@@ -127,7 +131,7 @@ Money going **out** to PayPal or Stripe is not treated as income. It is marked N
 Made by The Five Buck Shop:
 
 - **Free** 2-page printable 2026 Schedule C catch-up checklist (direct PDF download, no signup): https://five-buck-shop.pages.dev/2026-schedule-c-catchup-checklist.pdf
-- **$15** 2026 Schedule C Tax Catch-Up Workbook for Excel, LibreOffice Calc, and Google Sheets. It handles up to 2,500 rows with 67 editable keyword rules, a Schedule C summary, and a monthly breakdown, with no macros: https://betteryourlife.gumroad.com/l/2026-schedule-c-tax-catchup
+- **$15** 2026 Schedule C Tax Catch-Up Workbook for Excel, LibreOffice Calc, and Google Sheets. It handles up to 2,500 rows with 73 editable keyword rules, a Schedule C summary, and a monthly breakdown, with no macros: https://betteryourlife.gumroad.com/l/2026-schedule-c-tax-catchup
   - It includes the **2027 Solo Shop Bookkeeping Workbook** and comes with a **30-day refund guarantee**.
 - **Free** 2026 Schedule C Line 16b & 16c Vehicle Loan Interest Calculator: https://five-buck-shop.pages.dev/2026-schedule-c-line-16b-16c/
 - **Free** 2026 Standard Mileage vs. Actual Car Expense Calculator ($0.725/mi H1 & $0.76/mi H2 IRS rates + Line 16b): https://five-buck-shop.pages.dev/2026-mileage-vs-actual-expense-calculator/
