@@ -3,7 +3,7 @@
 A small, free Python script that sorts a US bank, credit card, PayPal, or Stripe **CSV export** into **2026 IRS Schedule C** categories, and flags anything it is not sure about as **Needs Review**.
 
 
-**Spreadsheet version:** the [$15 2026 Schedule C Tax Catch-Up Workbook](https://betteryourlife.gumroad.com/l/2026-schedule-c-tax-catchup) for Excel, LibreOffice Calc, and Google Sheets handles up to 2,500 rows with 73 editable keyword rules, a Schedule C summary, and a monthly breakdown, with no macros. It includes the **2027 Solo Shop Bookkeeping Workbook** and comes with a **30-day refund guarantee**. [Try two sample rows in your browser](https://five-buck-shop.pages.dev/?utm_source=github&utm_medium=organic&utm_campaign=proof01&utm_content=guide#sheet-t). No bank file required.
+**Spreadsheet version, $5 for the first 10 buyers:** [2026 Schedule C Tax Catch-Up Workbook](https://betteryourlife.gumroad.com/l/2026-schedule-c-tax-catchup/FIRST10?utm_source=github&utm_medium=readme&utm_campaign=first10). Paste your bank CSV, fix the flagged rows and see your estimated 2026 profit, totaled by Schedule C line. Excel, LibreOffice or Google Sheets. Includes the 2027 bookkeeping workbook. 30-day refund. [Try two sample rows in your browser](https://five-buck-shop.pages.dev/?utm_source=github&utm_medium=organic&utm_campaign=proof01&utm_content=guide#sheet-t). No bank file required.
 
 **Rather not sort it yourself?** [Send your bank CSV and get your 2026 Schedule C categorized](https://betteryourlife.gumroad.com/l/bank-csv-schedule-c-done-for-you?utm_source=github&utm_medium=readme&utm_campaign=dfy): a $15 done-for-you service from the same maker. You reply to your receipt with a CSV export (never a bank login) and get back a categorized CSV, a summary by 2026 Schedule C line, and a list of rows that need your decision, within 48 hours. It is a bookkeeping organization service, not tax advice.
 
@@ -133,7 +133,7 @@ Money going **out** to PayPal or Stripe is not treated as income. It is marked N
 Made by The Five Buck Shop:
 
 - **Free** 2-page printable 2026 Schedule C catch-up checklist (direct PDF download, no signup): https://five-buck-shop.pages.dev/2026-schedule-c-catchup-checklist.pdf
-- **$15** 2026 Schedule C Tax Catch-Up Workbook for Excel, LibreOffice Calc, and Google Sheets. It handles up to 2,500 rows with 73 editable keyword rules, a Schedule C summary, and a monthly breakdown, with no macros: https://betteryourlife.gumroad.com/l/2026-schedule-c-tax-catchup
+- **$5 for the first 10 buyers** 2026 Schedule C Tax Catch-Up Workbook for Excel, LibreOffice Calc, and Google Sheets. It handles up to 2,500 rows with 73 editable keyword rules, a Schedule C summary, and a monthly breakdown, with no macros: https://betteryourlife.gumroad.com/l/2026-schedule-c-tax-catchup/FIRST10?utm_source=github&utm_medium=readme&utm_campaign=first10
   - It includes the **2027 Solo Shop Bookkeeping Workbook** and comes with a **30-day refund guarantee**.
 - **$15** Done-for-you: send your bank CSV, get your 2026 Schedule C categorized within 48 hours: https://betteryourlife.gumroad.com/l/bank-csv-schedule-c-done-for-you?utm_source=github&utm_medium=readme&utm_campaign=dfy
 - **Free** 2026 Schedule C Line 16b & 16c Vehicle Loan Interest Calculator: https://five-buck-shop.pages.dev/2026-schedule-c-line-16b-16c/
